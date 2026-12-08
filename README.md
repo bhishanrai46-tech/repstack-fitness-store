@@ -22,6 +22,12 @@ Every "View on Amazon" button now sends visitors to Amazon with `?tag=<your ID>`
 
 ## 2. Point a product at an exact Amazon listing (optional)
 
+**Easiest:** in Amazon, open the product, click **Get Link** in the SiteStripe bar, copy the short
+link (e.g. `https://link.amazon/XXXX`), and paste it into that product's `link` field in
+`lib/products.js`. It already contains your tag, so it's used exactly as-is.
+
+**Or:**
+
 By default each product links to an Amazon search. To link one specific product, open it on Amazon,
 copy the ASIN from the URL (`/dp/B0XXXXXXXX`) and paste it into that product's `asin` field in
 `lib/products.js`. Commit & push — Vercel redeploys automatically.

@@ -5,6 +5,7 @@ const DOMAIN = process.env.AMAZON_DOMAIN || "www.amazon.com";
 const TAG = process.env.AMAZON_TAG || "";
 
 function amazonUrl(p) {
+  if (p.link) return p.link; // your own affiliate link, used exactly as-is
   const base = p.asin
     ? `https://${DOMAIN}/dp/${encodeURIComponent(p.asin)}`
     : `https://${DOMAIN}/s?k=${encodeURIComponent(p.query)}`;

@@ -24,6 +24,9 @@
     drop: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
     bag: '<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2M3 13h18"/>',
     glove: '<path d="M7 21v-5L5 12V7a1 1 0 0 1 2 0v3V5a1 1 0 0 1 2 0v5V4a1 1 0 0 1 2 0v6V5a1 1 0 0 1 2 0v7l2-2a1.5 1.5 0 0 1 2 2l-4 5v4z"/>',
+    pushup: '<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M7 9V7h2v2M15 9V7h2v2M7 15v2M17 15v2"/>',
+    vplate: '<rect x="3" y="14" width="18" height="5" rx="2"/><path d="M12 14V5M8 5h8M6 11c1-1 2 1 3 0M15 11c1-1 2 1 3 0"/>',
+    scale: '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6 9a6 4 0 0 1 12 0M12 13l2-2"/><circle cx="12" cy="14" r="2.5"/>',
     buds: '<path d="M7 5a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6v6"/><path d="M17 5a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h1v6"/>',
   };
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
@@ -88,6 +91,7 @@
     .then((data) => {
       products = data.products;
       categories = data.categories;
+      const st = document.getElementById("count"); if (st) st.textContent = products.length;
       renderChips();
       render();
     })
