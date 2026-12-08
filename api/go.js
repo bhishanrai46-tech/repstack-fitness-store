@@ -1,7 +1,7 @@
 // Redirects /go/<slug>  ->  Amazon product (or search) with your Associates tag.
 const { products } = require("../lib/products");
 
-const DOMAIN = process.env.AMAZON_DOMAIN || "www.amazon.com.au";
+const DOMAIN = process.env.AMAZON_DOMAIN || "www.amazon.com";
 const TAG = process.env.AMAZON_TAG || "";
 
 function amazonUrl(p) {
