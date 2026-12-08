@@ -32,12 +32,12 @@
 
   const feat = (p, i) => `
     <article class="feat">
-      <span class="feat-rank">0${i + 1}</span>
+      <span class="feat-rank">No. ${i + 1}</span>
       <div class="art">${badge(p)}${art(p)}</div>
       <div class="body">
         <span class="cat-label">${esc(catLabel(p.category))}</span>
         <h3>${esc(p.name)}</h3>
-        <p class="why"><b>Why we picked it:</b> ${esc(p.blurb)}</p>
+        <p class="why"><b>Why we picked it</b>${esc(p.blurb)}</p>
         ${link(p)}
       </div>
     </article>`;
