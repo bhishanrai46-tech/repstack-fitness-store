@@ -50,7 +50,9 @@
       <article class="card">
         <div class="card-art">
           ${p.badge ? `<span class="badge" data-kind="${esc(p.badge)}">${esc(p.badge)}</span>` : ""}
-          <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
+          ${p.image
+            ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />`
+            : `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`}
         </div>
         <div class="card-body">
           <span class="card-cat">${esc(catLabel(p.category))}</span>
@@ -63,10 +65,12 @@
 
   function render() {
     const q = search.value.trim().toLowerCase();
+    const rank = (p) => ({ "Award winner": 0, "Top pick": 1, "Expert pick": 2, "Staff pick": 3 }[p.badge] ?? 4);
     const list = products.filter((p) =>
       (active === "all" || p.category === active) &&
       (!q || (p.name + " " + p.blurb + " " + catLabel(p.category)).toLowerCase().includes(q))
     );
+    if (active === "all" && !q) list.sort((a, b) => rank(a) - rank(b));
     grid.innerHTML = list.map(card).join("");
     empty.hidden = list.length > 0;
   }

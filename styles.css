@@ -147,7 +147,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .01e
   background: var(--hot); color: #fff; font-size: 12px; font-weight: 700;
   padding: 4px 10px; border-radius: 999px; letter-spacing: .02em;
 }
-.badge[data-kind="Under $50"] { background: var(--text); color: var(--bg); }
+.badge[data-kind="Award winner"] { background: var(--accent); color: var(--accent-ink); }
+.badge[data-kind="Expert pick"], .badge[data-kind="Staff pick"] { background: var(--text); color: var(--bg); }
+.card-art img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 12px; }
+.promise { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 26px; }
+.promise svg { width: 26px; height: 26px; flex: none; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.promise b { display: block; font-size: 17px; margin-bottom: 2px; }
+.promise span { color: var(--muted); font-size: 15px; }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.how div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.how b { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--accent); display: block; line-height: 1; margin-bottom: 10px; }
+.how h3 { font-family: var(--body); font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+.how p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) { .how { grid-template-columns: 1fr; } }
 .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-cat { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .card h3 { font-family: var(--body); font-weight: 700; font-size: 18px; line-height: 1.25; }

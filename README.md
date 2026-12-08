@@ -43,3 +43,10 @@ copy the ASIN from the URL (`/dp/B0XXXXXXXX`) and paste it into that product's `
 ```bash
 npx vercel dev
 ```
+
+## Product photos
+
+Amazon's Associates rules don't allow copying or hotlinking product photos from Amazon pages.
+Photos must come from Amazon's Product Advertising API, which Amazon unlocks only after your account
+has made qualifying sales. Once you have API access (or your own photos), put the image URL in a
+product's `image` field in `lib/products.js` and the card shows the photo instead of the icon.
