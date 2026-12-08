@@ -10,7 +10,7 @@ A fast, no-build Amazon affiliate storefront for fitness products, deployed on V
 ## 1. Add your Amazon affiliate tag (required to earn commission)
 
 1. Join Amazon Associates for your country (US: https://affiliate-program.amazon.com).
-2. Copy your **tracking ID** (looks like `yourname-22`).
+2. Copy your **tracking ID** (looks like `yourname-20` in the US).
 3. In Vercel → this project → **Settings → Environment Variables**, add:
    - `AMAZON_TAG` = your tracking ID
    - `AMAZON_DOMAIN` = `www.amazon.com` (default), or e.g. `www.amazon.com.au` / `www.amazon.co.uk` for other programs
