@@ -2,6 +2,8 @@
 
 A fast, no-build Amazon affiliate storefront for fitness products, deployed on Vercel.
 
+**Live site:** https://repstack-fitness.vercel.app · Every push to `main` auto-deploys on Vercel.
+
 - `index.html`, `styles.css`, `app.js` — the storefront
 - `lib/products.js` — **the product catalogue (edit this to add/change products)**
 - `api/go.js` — `/go/<slug>` redirects the shopper to Amazon with your affiliate tag
