@@ -11,6 +11,8 @@ const { details, guides } = require("./lib/content");
 
 const SITE = (process.env.SITE_URL || "https://repstack-fitness.vercel.app").replace(/\/$/, "");
 const YEAR = new Date().getFullYear();
+const FB = "https://www.facebook.com/groups/746408355930335";
+const FBICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>';
 const MONTH = new Date().toLocaleString("en-US", { month: "long", year: "numeric" });
 const OUT = path.join(__dirname, "public");
 
@@ -81,6 +83,7 @@ ${GRADIENTS}
   <nav class="nav-links" aria-label="Buying guides">
     ${cats.map((c) => `<a href="/best/${c.id}"${pathName === "/best/" + c.id ? ' aria-current="page"' : ""}>${esc(c.label)}</a>`).join("")}
     <a href="/about"${pathName === "/about" ? ' aria-current="page"' : ""}>About</a>
+    <a class="fb-link" href="${FB}" target="_blank" rel="noopener">${FBICON}Community</a>
   </nav>
   ${search ? `<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Search gear…" aria-label="Search gear" autocomplete="off" /></label>` : `<a class="btn btn-small nav-cta" href="/#shop">Shop all gear</a>`}
 </header>
@@ -94,7 +97,7 @@ ${body}
       <p class="foot-tag">Best-rated fitness gear, already researched.</p>
     </div>
     <div><h4>Buying guides</h4>${cats.map((c) => `<a href="/best/${c.id}">${esc(guides[c.id].h1.replace(/^Best /, "").replace(/^./, (m) => m.toUpperCase()))}</a>`).join("")}</div>
-    <div><h4>RepStack</h4><a href="/about">About &amp; how we pick</a><a href="/#shop">All gear</a><a href="/#kits">Starter kits</a></div>
+    <div><h4>RepStack</h4><a href="/about">About &amp; how we pick</a><a href="/#shop">All gear</a><a href="/#kits">Starter kits</a><a href="${FB}" target="_blank" rel="noopener">Facebook group</a></div>
   </div>
   <p class="fine">As an Amazon Associate I earn from qualifying purchases. · © ${YEAR} RepStack</p>
 </footer>
@@ -200,7 +203,12 @@ function home() {
     <div><b>02</b><h3>Real buyer reviews</h3><p>We favour gear that real customers rate highly, with few complaints about quality or durability.</p></div>
     <div><b>03</b><h3>Only the winners</h3><p>One standout per job. No filler, no endless lists, no paid placements. <a href="/about">More on our method</a>.</p></div>
   </div>
-</section>`;
+</section>
+
+<section class="wrap"><div class="fb-banner">
+  <div><h2>Join the RepStack community</h2><p>Ask questions, get gear advice and see our newest picks first in our free Facebook group.</p></div>
+  <a class="btn" href="${FB}" target="_blank" rel="noopener">${FBICON}Join the Facebook group</a>
+</div></section>`;
   return layout({
     title: "RepStack — Best-Rated Fitness Gear, Already Researched",
     description: "We find the best-rated fitness gear so you don't have to research. Expert-tested picks for home gyms, cardio, recovery and nutrition.",
