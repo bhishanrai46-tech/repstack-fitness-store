@@ -27,8 +27,10 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 const MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
 
-const art = (p, label = true) => p.image
-  ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" width="400" height="300" />`
+// Drop a photo at images/<slug>.jpg (or .webp/.png) and it replaces the illustration automatically.
+const localImg = (slug) => ["jpg", "jpeg", "webp", "png"].map((e) => `${slug}.${e}`).find((f) => fs.existsSync(path.join(__dirname, "images", f)));
+const art = (p, label = true) => (p.image || localImg(p.slug))
+  ? `<img src="${esc(p.image || "/images/" + localImg(p.slug))}" alt="${esc(p.name)}" loading="lazy" width="400" height="300" />`
   : `<svg viewBox="0 0 200 150" ${label ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}>${ILLUS[p.icon] || ILLUS.dumbbell}</svg>`;
 const badge = (p) => (p.badge ? `<span class="badge" data-kind="${esc(p.badge)}">${esc(p.badge)}</span>` : "");
 const buy = (p, label = "Check price on Amazon", cls = "btn") =>
@@ -123,17 +125,28 @@ const proscons = (d) => `
 /* ---------- HOME ---------- */
 function home() {
   const FEATURED = ["rowing-machine", "massage-gun", "exercise-bike"].map(bySlug);
-  const HERO = ["adjustable-dumbbells", "kettlebell", "massage-gun"].map(bySlug);
+  const HERO = ["adjustable-dumbbells"].map(bySlug);
   const body = `
 <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Independent picks &nbsp;/&nbsp; Updated ${MONTH}</p>
-    <h1>The best fitness gear, <em>already researched.</em></h1>
-    <p class="lede">We look for the best-rated products so you don't have to research. Every pick is backed by hands-on expert testing and strong customer reviews.</p>
-    <div class="hero-cta"><a class="btn" href="#top-picks">See our top picks</a><a class="btn btn-ghost" href="#guides">Read the buying guides</a></div>
-    <p class="byline"><span>${products.length}</span> picks across strength, cardio, recovery and nutrition &mdash; chosen from expert test results, not sponsorships.</p>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><i class="dot"></i> Independent picks &nbsp;/&nbsp; Updated ${MONTH}</p>
+      <h1>Stop researching.<br/><em>Start training</em> with gear that's proven.</h1>
+      <p class="lede">We read the expert tests and thousands of customer reviews, then pick the one best-rated product for every job. You just click and check the price.</p>
+      <div class="hero-cta"><a class="btn btn-light" href="#top-picks">See our top picks ${ARROW}</a><a class="btn btn-outline" href="#guides">Buying guides</a></div>
+      <ul class="hero-proof">
+        <li><b>${products.length}</b><span>hand-picked products</span></li>
+        <li><b>6</b><span>categories covered</span></li>
+        <li><b>5</b><span>expert test sources</span></li>
+        <li><b>$0</b><span>extra cost to you</span></li>
+      </ul>
+    </div>
+    <a class="hero-card" href="/best/${HERO[0].category}" aria-label="Our editor's pick: ${esc(HERO[0].name)}">
+      <span class="hc-tag">Editor's pick</span>
+      <div class="hc-art">${art(HERO[0], false)}</div>
+      <div class="hc-body"><h3>${esc(HERO[0].name)}</h3><p>${esc(HERO[0].blurb)}</p><span class="hc-link">Read the review ${ARROW}</span></div>
+    </a>
   </div>
-  <div class="hero-art" aria-hidden="true">${HERO.map((p) => `<div class="hero-tile">${art(p, false)}</div>`).join("")}</div>
 </section>
 <section class="sources" aria-label="Where our picks come from"><span>Picks informed by testing from</span><b>Garage Gym Reviews</b><b>BarBend</b><b>Tom's Guide</b><b>OutdoorGearLab</b><b>Fortune</b></section>
 
@@ -306,6 +319,7 @@ fs.mkdirSync(path.join(OUT, "best"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.html"), home());
 fs.writeFileSync(path.join(OUT, "about.html"), about());
 cats.forEach((c) => fs.writeFileSync(path.join(OUT, "best", c.id + ".html"), guide(c)));
+if (fs.existsSync("images")) fs.cpSync("images", path.join(OUT, "images"), { recursive: true });
 fs.copyFileSync("styles.css", path.join(OUT, "styles.css"));
 fs.copyFileSync("app.js", path.join(OUT, "app.js"));
 const urls = ["/", "/about", ...cats.map((c) => "/best/" + c.id)];

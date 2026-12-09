@@ -50,3 +50,9 @@ Amazon's Associates rules don't allow copying or hotlinking product photos from 
 Photos must come from Amazon's Product Advertising API, which Amazon unlocks only after your account
 has made qualifying sales. Once you have API access (or your own photos), put the image URL in a
 product's `image` field in `lib/products.js` and the card shows the photo instead of the icon.
+
+## Product photos (photorealistic)
+Put your own photos in `images/` named after the product slug, e.g. `images/adjustable-dumbbells.jpg`
+(`.webp`/`.png` also work). They replace the illustration on cards, top picks and guides automatically.
+Use `images/hero.jpg` for the landing-page background photo. Use photos you took or licensed
+(e.g. Unsplash/Pexels, free for commercial use). Do not copy Amazon product photos.
