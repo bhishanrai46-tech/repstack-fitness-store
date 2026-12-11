@@ -66,11 +66,3 @@ To download them all as a spreadsheet:
 1. Vercel → this project → **Settings → Environment Variables** → add `ADMIN_PASSWORD` (12+ characters).
 2. Redeploy.
 3. Open https://repstack-fitness.vercel.app/api/applications, enter any username and that password.
-
-### Google Sheet
-
-The sheet uses `=IMPORTDATA("https://repstack-fitness.vercel.app/sheet-feed/<key>")`, where `<key>` is the
-`SHEET_FEED_KEY` environment variable. Google refreshes it about once an hour.
-
-Anyone with that link can read every application, so only share the sheet with people who may see them.
-To cut off access, change or delete `SHEET_FEED_KEY` and redeploy.

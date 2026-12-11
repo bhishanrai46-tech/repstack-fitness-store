@@ -4,7 +4,6 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/go/:slug", "destination": "/api/go?slug=:slug" },
-    { "source": "/sheet-feed/:key", "destination": "/api/applications?key=:key" }
+    { "source": "/go/:slug", "destination": "/api/go?slug=:slug" }
   ]
 }
