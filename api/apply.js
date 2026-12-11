@@ -2,6 +2,7 @@
 const { randomUUID } = require("crypto");
 const { put } = require("@vercel/blob");
 const { validate } = require("../lib/applications");
+const { addToSheet } = require("../lib/sheet");
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -32,5 +33,6 @@ module.exports = async (req, res) => {
     console.error("apply: could not save application:", err.message);
     return send(res, 500, { error: "We couldn't save your application. Please try again later." });
   }
+  await addToSheet({ submittedAt, ...data });
   send(res, 200, { ok: true });
 };

@@ -66,3 +66,12 @@ To download them all as a spreadsheet:
 1. Vercel → this project → **Settings → Environment Variables** → add `ADMIN_PASSWORD` (12+ characters).
 2. Redeploy.
 3. Open https://repstack-fitness.vercel.app/api/applications, enter any username and that password.
+
+### Copy new applications into a Google Sheet
+
+1. Open the sheet (its first row must hold the field names), then **Extensions → Apps Script**.
+2. Paste in `google-apps-script.js` and save.
+3. **Deploy → New deployment → Web app**. Execute as **Me**, access **Anyone**.
+4. In Vercel, add the web app URL as `SHEET_WEBHOOK_URL`, then redeploy. Keep the URL private.
+
+Blob stays the master copy: if the sheet can't be reached, the application is still saved.
