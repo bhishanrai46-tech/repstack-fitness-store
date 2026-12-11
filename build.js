@@ -83,6 +83,7 @@ ${GRADIENTS}
   <nav class="nav-links" aria-label="Buying guides">
     ${cats.map((c) => `<a href="/best/${c.id}"${pathName === "/best/" + c.id ? ' aria-current="page"' : ""}>${esc(c.label)}</a>`).join("")}
     <a href="/about"${pathName === "/about" ? ' aria-current="page"' : ""}>About</a>
+    <a href="/apply"${pathName === "/apply" ? ' aria-current="page"' : ""}>Partner with us</a>
     <a class="fb-link" href="${FB}" target="_blank" rel="noopener">${FBICON}Community</a>
   </nav>
   ${search ? `<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Search gear…" aria-label="Search gear" autocomplete="off" /></label>` : `<a class="btn btn-small nav-cta" href="/#shop">Shop all gear</a>`}
@@ -97,7 +98,7 @@ ${body}
       <p class="foot-tag">Best-rated fitness gear, already researched.</p>
     </div>
     <div><h4>Buying guides</h4>${cats.map((c) => `<a href="/best/${c.id}">${esc(guides[c.id].h1.replace(/^Best /, "").replace(/^./, (m) => m.toUpperCase()))}</a>`).join("")}</div>
-    <div><h4>RepStack</h4><a href="/about">About &amp; how we pick</a><a href="/#shop">All gear</a><a href="/#kits">Starter kits</a><a href="${FB}" target="_blank" rel="noopener">Facebook group</a></div>
+    <div><h4>RepStack</h4><a href="/about">About &amp; how we pick</a><a href="/#shop">All gear</a><a href="/#kits">Starter kits</a><a href="/apply">Partner with us</a><a href="${FB}" target="_blank" rel="noopener">Facebook group</a></div>
   </div>
   <p class="fine">As an Amazon Associate I earn from qualifying purchases. · © ${YEAR} RepStack</p>
 </footer>
@@ -321,16 +322,56 @@ function about() {
   return layout({ title: "About RepStack — How We Pick Fitness Gear", description: "How RepStack chooses the best-rated fitness gear: expert test results, real customer feedback, and one standout per job.", pathName: "/about", body });
 }
 
+/* ---------- APPLY ---------- */
+function apply() {
+  const input = (name, label, attrs = "") => `<label class="field"><span>${label}</span><input name="${name}" maxlength="200" ${attrs} /></label>`;
+  const area = (name, label, attrs = "") => `<label class="field wide"><span>${label}</span><textarea name="${name}" rows="4" maxlength="2000" ${attrs}></textarea></label>`;
+  const select = (name, label, options, attrs = "") => `<label class="field"><span>${label}</span><select name="${name}" ${attrs}><option value="">Choose one</option>${options.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>`;
+  const body = `
+<nav class="crumbs wrap-narrow" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Partner with us</nav>
+<article class="wrap-narrow prose">
+  <p class="eyebrow">Partner with us</p>
+  <h1>Work with our <em>fitness community.</em></h1>
+  <p class="lede">Our community has 700,000 members, most of them in the US. We're looking for coaches, personal trainers, dietitians, nutrition coaches, brands, fitness apps and more for 2027.</p>
+  <p class="disclose">January challenge coaches: please apply by <b>Friday, December 18, 2026</b>. Everyone else can apply anytime. We don't accept steroids, SARMs or other performance drugs, "miracle" fat burners, or guaranteed-result claims.</p>
+
+  <form id="apply-form" class="apply" action="/api/apply" method="post">
+    ${select("type", "I am a", ["Coach or personal trainer", "Registered dietitian", "Nutrition coach", "Brand", "Fitness app or tech", "Other"], "required")}
+    ${input("name", "Your name", 'required autocomplete="name"')}
+    ${input("email", "Email", 'type="email" required autocomplete="email"')}
+    ${input("business", "Business name (optional)", 'autocomplete="organization"')}
+    ${input("location", "State and country", "required")}
+    ${input("links", "Website or social links", "required")}
+    <fieldset id="pro-fields" class="apply-pro wide" hidden disabled>
+      <legend>For coaches and dietitians</legend>
+      ${area("qualifications", "Qualifications and certification numbers", "required")}
+      ${select("insurance", "Do you have liability insurance?", ["Yes, it covers US clients", "Yes, but not for US clients or not sure", "No"], "required")}
+      ${select("sundays", "Free Sundays at 7pm ET?", ["Yes", "Sometimes", "No"], "required")}
+      <label class="check wide"><input type="checkbox" name="payments" value="yes" required /> <span>I agree that all payments from clients we introduce go through RepStack, not directly to me.</span></label>
+    </fieldset>
+    ${area("offer", "What would you like to offer our members?", "required")}
+    ${input("rate", "Your rate or partnership budget (optional)")}
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_url" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="check wide"><input type="checkbox" name="consent" value="yes" required /> <span>I'm 18 or over, and I agree that RepStack can store these details and contact me about my application. To have them deleted, message the admins of our <a href="${FB}" target="_blank" rel="noopener">Facebook group</a>.</span></label>
+    <div class="wide"><button class="btn" type="submit">Send application</button></div>
+    <p id="apply-status" class="wide apply-status" role="status" aria-live="polite"></p>
+    <noscript><p class="wide">Please turn on JavaScript to send this form.</p></noscript>
+  </form>
+</article>`;
+  return layout({ title: "Partner With Us — Coaches, Dietitians and Brands | RepStack", description: "Apply to work with our fitness community: coaches, personal trainers, dietitians, brands and fitness apps.", pathName: "/apply", body });
+}
+
 /* ---------- WRITE ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "best"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.html"), home());
 fs.writeFileSync(path.join(OUT, "about.html"), about());
+fs.writeFileSync(path.join(OUT, "apply.html"), apply());
 cats.forEach((c) => fs.writeFileSync(path.join(OUT, "best", c.id + ".html"), guide(c)));
 if (fs.existsSync("images")) fs.cpSync("images", path.join(OUT, "images"), { recursive: true });
 fs.copyFileSync("styles.css", path.join(OUT, "styles.css"));
 fs.copyFileSync("app.js", path.join(OUT, "app.js"));
-const urls = ["/", "/about", ...cats.map((c) => "/best/" + c.id)];
+const urls = ["/", "/about", "/apply", ...cats.map((c) => "/best/" + c.id)];
 fs.writeFileSync(path.join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);

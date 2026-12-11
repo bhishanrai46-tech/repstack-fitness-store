@@ -56,3 +56,13 @@ Put your own photos in `images/` named after the product slug, e.g. `images/adju
 (`.webp`/`.png` also work). They replace the illustration on cards, top picks and guides automatically.
 Use `images/hero.jpg` for the landing-page background photo. Use photos you took or licensed
 (e.g. Unsplash/Pexels, free for commercial use). Do not copy Amazon product photos.
+
+## Partner applications
+
+The form is at `/apply`. Each submission is saved to the private Vercel Blob store `repstack-applications`
+(Vercel → Storage).
+
+To download them all as a spreadsheet:
+1. Vercel → this project → **Settings → Environment Variables** → add `ADMIN_PASSWORD` (12+ characters).
+2. Redeploy.
+3. Open https://repstack-fitness.vercel.app/api/applications, enter any username and that password.

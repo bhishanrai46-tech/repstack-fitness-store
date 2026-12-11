@@ -280,3 +280,24 @@ section.wrap-narrow { margin-top: clamp(40px, 5vw, 64px); }
 .fb-banner p { font-family: var(--serif); color: rgba(255,255,255,.8); margin: 0; font-size: 18px; max-width: 560px; }
 .fb-banner .btn { background: #1877f2; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
 .fb-banner .btn:hover { background: #0f5fd0; }
+
+/* PARTNER APPLICATION FORM */
+.apply { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); box-shadow: var(--shadow); }
+.apply .wide { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-weight: 600; font-size: 14px; min-width: 0; }
+.field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid #cfcabf; border-radius: 8px; padding: 11px 12px; width: 100%; }
+.field textarea { resize: vertical; }
+.apply select:focus-visible, .apply textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.apply-pro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); min-width: 0; }
+.apply-pro[hidden] { display: none; }
+.apply-pro legend { font-weight: 700; padding: 0 6px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.check input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.apply-status { margin: 0; font-weight: 600; }
+.prose .apply-status { font-family: var(--body); font-size: 16px; }
+.apply-status:empty { display: none; }
+.apply-status.ok { color: var(--green); }
+.apply-status.bad { color: var(--accent-dark); }
+.apply button:disabled { opacity: .6; cursor: wait; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 700px) { .apply, .apply-pro { grid-template-columns: 1fr; } }
