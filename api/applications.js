@@ -1,5 +1,7 @@
 // GET /api/applications -> downloads all applications as a CSV.
-// Protected by the ADMIN_PASSWORD environment variable; disabled until it is set.
+// Two ways in, each off until its environment variable is set:
+//   ADMIN_PASSWORD  - typed into the browser prompt.
+//   SHEET_FEED_KEY  - in the private /sheet-feed/<key> link that the Google Sheet reads.
 const { createHash, timingSafeEqual } = require("crypto");
 const { list, get } = require("@vercel/blob");
 const { toCsv } = require("../lib/applications");
@@ -17,11 +19,14 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex, nofollow");
   const password = process.env.ADMIN_PASSWORD;
-  if (!password || password.length < 12) {
+  const feedKey = process.env.SHEET_FEED_KEY;
+  const key = String((req.query && req.query.key) || "");
+  const isFeed = Boolean(feedKey && feedKey.length >= 32 && key && timingSafeEqual(hash(key), hash(feedKey)));
+  if (!isFeed && (!password || password.length < 12)) {
     res.statusCode = 503;
     return res.end("Set ADMIN_PASSWORD (12+ characters) in Vercel, then redeploy.");
   }
-  if (!authorised(req, password)) {
+  if (!isFeed && !authorised(req, password)) {
     res.statusCode = 401;
     res.setHeader("WWW-Authenticate", 'Basic realm="RepStack applications"');
     return res.end("Password required.");

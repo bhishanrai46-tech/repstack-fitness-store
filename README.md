@@ -67,11 +67,10 @@ To download them all as a spreadsheet:
 2. Redeploy.
 3. Open https://repstack-fitness.vercel.app/api/applications, enter any username and that password.
 
-### Copy new applications into a Google Sheet
+### Google Sheet
 
-1. Open the sheet (its first row must hold the field names), then **Extensions → Apps Script**.
-2. Paste in `google-apps-script.js` and save.
-3. **Deploy → New deployment → Web app**. Execute as **Me**, access **Anyone**.
-4. In Vercel, add the web app URL as `SHEET_WEBHOOK_URL`, then redeploy. Keep the URL private.
+The sheet uses `=IMPORTDATA("https://repstack-fitness.vercel.app/sheet-feed/<key>")`, where `<key>` is the
+`SHEET_FEED_KEY` environment variable. Google refreshes it about once an hour.
 
-Blob stays the master copy: if the sheet can't be reached, the application is still saved.
+Anyone with that link can read every application, so only share the sheet with people who may see them.
+To cut off access, change or delete `SHEET_FEED_KEY` and redeploy.
