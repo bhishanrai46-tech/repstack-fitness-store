@@ -59,20 +59,4 @@ Use `images/hero.jpg` for the landing-page background photo. Use photos you took
 
 ## Partner applications
 
-The form is at `/apply`. Each submission is saved to the private Vercel Blob store `repstack-applications`
-(Vercel → Storage).
-
-To download them all as a spreadsheet:
-1. Vercel → this project → **Settings → Environment Variables** → add `ADMIN_PASSWORD` (12+ characters).
-2. Redeploy.
-3. Open https://repstack-fitness.vercel.app/api/applications, enter any username and that password.
-
-### Copy new applications into the Google Sheet
-
-1. Open the "RepStack Applications" sheet, then **Extensions → Apps Script**.
-2. Paste in `google-apps-script.js` and save.
-3. **Deploy → New deployment → Web app**. Execute as **Me**, access **Anyone**.
-4. In Vercel, add the web app URL as `SHEET_WEBHOOK_URL`, then redeploy. Keep the URL private.
-
-Columns are filled by position, so don't reorder them. Add notes to the right of the last column.
-Blob stays the master copy: if the sheet can't be reached, the application is still saved.
+`/apply` links to a Google Form (edit the link in `build.js`). Responses are in the form's Responses tab.
