@@ -333,7 +333,7 @@ function apply() {
   <p class="eyebrow">Partner with us</p>
   <h1>Work with our <em>fitness community.</em></h1>
   <p class="lede">Our community has 700,000 members, most of them in the US. We're looking for coaches, personal trainers, dietitians, nutrition coaches, brands, fitness apps and more for 2027.</p>
-  <p class="disclose">January challenge coaches: please apply by <b>Friday, December 18, 2026</b>. Everyone else can apply anytime. We don't accept steroids, SARMs or other performance drugs, "miracle" fat burners, or guaranteed-result claims.</p>
+  <p class="disclose">We don't accept steroids, SARMs or other performance drugs, "miracle" fat burners, or guaranteed-result claims.</p>
 
   <form id="apply-form" class="apply" action="/api/apply" method="post">
     ${select("type", "I am a", ["Coach or personal trainer", "Registered dietitian", "Nutrition coach", "Brand", "Fitness app or tech", "Other"], "required")}
