@@ -25,15 +25,28 @@
     return box;
   }
 
+  function request(x) {
+    const box = el("div", "comment");
+    box.append(el("p", "post-meta", "trainer request · @" + x.user + " · " + new Date(x.createdAt).toLocaleString()));
+    box.append(el("h3", null, x.goal + " · " + x.mode + (x.location ? " · " + x.location : "")));
+    box.append(el("p", null, x.notes));
+    box.append(el("p", "post-meta", "Email: " + x.email + (x.budget ? " · Budget: " + x.budget : "")));
+    const row = el("div", "row"); const b = el("button", "btn btn-small btn-ghost", "Mark as handled"); b.type = "button";
+    b.onclick = () => act({ action: "request-done", id: x.id }); row.append(b); box.append(row);
+    return box;
+  }
+
   async function load() {
     try {
       const d = await call({});
       try { sessionStorage.setItem("bwl_admin", pw); } catch (e) {}
       form.hidden = true; list.hidden = false; list.textContent = ""; status.textContent = "";
-      const n = d.posts.length + d.comments.length;
+      const reqs = d.requests || [];
+      const n = d.posts.length + d.comments.length + reqs.length;
       list.append(el("p", "lede", n ? n + " waiting for review" : "Nothing waiting. All caught up."));
       d.posts.forEach((p) => list.append(item("post", p)));
       d.comments.forEach((c) => list.append(item("comment", c)));
+      reqs.forEach((r) => list.append(request(r)));
     } catch (e) { status.textContent = e.message; status.className = "apply-status error"; form.hidden = false; list.hidden = true; try { sessionStorage.removeItem("bwl_admin"); } catch (x) {} }
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); pw = form.password.value; load(); });

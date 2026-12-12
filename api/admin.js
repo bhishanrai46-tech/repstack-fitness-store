@@ -30,13 +30,21 @@ module.exports = async (req, res) => {
     if (req.method === "GET") {
       const posts = await db.readMany(await db.paths("pending/posts/"));
       const comments = await db.readMany(await db.paths("pending/comments/"));
-      return send(res, 200, { posts, comments });
+      const requests = await db.readMany(await db.paths("trainer-requests/"));
+      return send(res, 200, { posts, comments, requests });
     }
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed." });
 
     const body = jsonBody(req);
     if (!body) return send(res, 400, { error: "Unsupported request." });
     const { action, kind, id, postId } = body;
+
+    if (action === "request-done") {
+      if (!ID.test(id || "")) return send(res, 400, { error: "Bad request." });
+      const path = (await db.paths("trainer-requests/")).find((x) => x.split("/").pop().startsWith(id + "~"));
+      if (path) await db.remove(path);
+      return send(res, 200, { ok: true });
+    }
 
     if (action === "ban") {
       if (!USER.test(body.username || "")) return send(res, 400, { error: "Bad username." });

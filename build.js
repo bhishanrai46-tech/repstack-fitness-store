@@ -9,6 +9,7 @@ const ILLUS = global.window.ILLUS;
 const { products, categories } = require("./lib/products");
 const { details } = require("./lib/content");
 const { guides: GUIDES } = require("./lib/guides");
+const { trainers } = require("./lib/trainers");
 
 const SITE = (process.env.SITE_URL || "https://repstack-fitness.vercel.app").replace(/\/$/, "");
 const YEAR = new Date().getFullYear();
@@ -55,7 +56,7 @@ const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" heigh
 
 function layout({ title, description, pathName, body, scripts = [], search = false, noindex = false }) {
   const url = SITE + pathName;
-  const nav = [["/community", "Community"], ["/guides", "Guides"], ["/store", "Store"], ["/apply", "Partner with us"]];
+  const nav = [["/community", "Community"], ["/guides", "Guides"], ["/find-trainer", "Find a trainer"], ["/store", "Store"], ["/apply", "Partner with us"]];
   const active = (p) => (pathName === p || pathName.startsWith(p + "/") ? ' aria-current="page"' : "");
   return `<!doctype html>
 <html lang="en">
@@ -100,7 +101,7 @@ ${body}
       <p class="foot-tag">Real training and nutrition help, from a community of 700,000.</p>
     </div>
     <div><h4>Learn</h4>${GUIDES.slice(0, 5).map((g) => `<a href="/guides/${g.slug}">${esc(g.title)}</a>`).join("")}</div>
-    <div><h4>${esc(NAME)}</h4><a href="/community">Community</a><a href="/guides">Guides</a><a href="/store">Store</a><a href="/apply">Partner with us</a><a href="/about">About</a><a href="/rules">Rules &amp; privacy</a><a href="${FB}" target="_blank" rel="noopener">Facebook group</a></div>
+    <div><h4>${esc(NAME)}</h4><a href="/community">Community</a><a href="/guides">Guides</a><a href="/find-trainer">Find a trainer</a><a href="/store">Store</a><a href="/apply">Partner with us</a><a href="/about">About</a><a href="/rules">Rules &amp; privacy</a><a href="${FB}" target="_blank" rel="noopener">Facebook group</a></div>
   </div>
   <p class="fine">General fitness information, not medical advice. Talk to a doctor before changing your diet or training. As an Amazon Associate we earn from qualifying purchases. · © ${YEAR} ${esc(NAME)}</p>
 </footer>
@@ -370,6 +371,45 @@ function store() {
   return layout({ title: `Store — Best-Rated Fitness Gear | ${NAME}`, description: "Best-rated fitness gear for strength, cardio, recovery and nutrition, picked from expert tests and customer reviews.", pathName: "/store", body, search: true, scripts: ["app.js"] });
 }
 
+
+/* ---------- FIND A TRAINER ---------- */
+function findTrainer() {
+  const list = trainers.length
+    ? `<div class="tcards">${trainers.map((t) => `<article class="tcard"><h3>${esc(t.name)}</h3><p class="post-meta">${esc(t.title)} · ${esc(t.location)}</p><p>${esc(t.bio)}</p><p class="tags">${t.focus.map((f) => `<span class="tag">${esc(f)}</span>`).join("")}</p><p class="post-meta">${esc(t.certs)}</p></article>`).join("")}</div>`
+    : `<div class="cta-split plain"><div><h2>Our first coaches are being verified</h2><p>We check every trainer's qualifications and insurance before listing them. Send a request below and we'll email you a match as soon as coaches join.</p></div></div>`;
+  const body = `
+<nav class="crumbs wrap-narrow" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Find a trainer</nav>
+<header class="g-hero wrap-narrow">
+  <p class="eyebrow">Find a trainer</p>
+  <h1>Get matched with a <em>vetted coach.</em></h1>
+  <p class="lede">Tell us your goal and we'll introduce you to a qualified personal trainer or dietitian from our community.</p>
+</header>
+<section class="wrap-narrow">
+  <div class="tips">
+    <div><h3>1. Tell us your goal</h3><p>Fat loss, muscle, strength or nutrition, online or in person.</p></div>
+    <div><h3>2. We match you</h3><p>We email you a coach whose qualifications and insurance we've checked.</p></div>
+    <div><h3>3. Pay through us</h3><p>Payments go through our platform, not directly to the coach, so you're protected.</p></div>
+  </div>
+  <h2 class="h2">Our coaches</h2>
+  ${list}
+  <h2 class="h2">Request a match</h2>
+  <div id="tr-signin" class="composer" hidden><p>Sign in to request a trainer. It's free and takes a minute.</p><div class="row"><a class="btn" href="/login?next=/find-trainer">Sign in</a><a class="btn btn-ghost" href="/login?next=/find-trainer#register">Create account</a></div></div>
+  <form id="tr-form" class="composer" novalidate hidden>
+    <label class="field"><span>Main goal</span><select name="goal"><option value="">Choose…</option>${["Fat loss", "Muscle gain", "Strength", "Contest prep", "Nutrition / diet", "General fitness"].map((g) => `<option>${g}</option>`).join("")}</select></label>
+    <label class="field"><span>Online or in person?</span><select name="mode"><option>Online</option><option>In person</option><option>Either</option></select></label>
+    <label class="field"><span>Your city and country (for in person)</span><input name="location" maxlength="80" /></label>
+    <label class="field"><span>Monthly budget (optional)</span><input name="budget" maxlength="40" placeholder="e.g. $100 to $200" /></label>
+    <label class="field"><span>About you</span><textarea name="notes" rows="5" maxlength="1500" placeholder="Experience, injuries, schedule, what you want help with"></textarea></label>
+    <label class="field"><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+    <p class="hint">We only use your email to send your trainer match. No medical advice is given through this service.</p>
+    <div><button class="btn" type="submit">Request a match</button></div>
+    <p id="tr-status" class="apply-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="cta-split"><div><h2>Are you a coach?</h2><p>Apply to be listed. We verify qualifications and insurance first.</p></div><a class="btn" href="/apply">Apply to partner ${ARROW}</a></div>
+</section>`;
+  return layout({ title: `Find a Personal Trainer or Dietitian | ${NAME}`, description: "Get matched with a vetted personal trainer or dietitian from our 700,000-member bodybuilding and weight loss community.", pathName: "/find-trainer", body, scripts: ["trainer.js"] });
+}
+
 /* ---------- PARTNER ---------- */
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfIYXLKiPsQEKzPDGuuqx1ulAJkP38pp-ez8AJNIOT_5ZWrcg/viewform";
 function apply() {
@@ -432,11 +472,11 @@ function about() {
 const write = (file, html) => { fs.mkdirSync(path.dirname(path.join(OUT, file)), { recursive: true }); fs.writeFileSync(path.join(OUT, file), html); };
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-const pages = [["index.html", home()], ["store.html", store()], ["apply.html", apply()], ["about.html", about()], ["rules.html", rules()], ["community.html", community()], ["community/post.html", postPage()], ["login.html", login()], ["admin.html", admin()], ["guides.html", guidesIndex()], ...GUIDES.map((g) => [`guides/${g.slug}.html`, guidePage(g)])];
+const pages = [["index.html", home()], ["store.html", store()], ["find-trainer.html", findTrainer()], ["apply.html", apply()], ["about.html", about()], ["rules.html", rules()], ["community.html", community()], ["community/post.html", postPage()], ["login.html", login()], ["admin.html", admin()], ["guides.html", guidesIndex()], ...GUIDES.map((g) => [`guides/${g.slug}.html`, guidePage(g)])];
 pages.forEach(([f, h]) => write(f, h));
 if (fs.existsSync("images")) fs.cpSync("images", path.join(OUT, "images"), { recursive: true });
-for (const f of ["styles.css", "app.js", "account.js", "community.js", "login.js", "admin.js"]) fs.copyFileSync(f, path.join(OUT, f));
-const urls = ["/", "/community", "/guides", ...GUIDES.map((g) => "/guides/" + g.slug), "/store", "/apply", "/about", "/rules"];
+for (const f of ["styles.css", "app.js", "account.js", "community.js", "login.js", "admin.js", "trainer.js"]) fs.copyFileSync(f, path.join(OUT, f));
+const urls = ["/", "/community", "/guides", ...GUIDES.map((g) => "/guides/" + g.slug), "/find-trainer", "/store", "/apply", "/about", "/rules"];
 fs.writeFileSync(path.join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /api/\nDisallow: /admin\nDisallow: /login\nSitemap: ${SITE}/sitemap.xml\n`);

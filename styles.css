@@ -375,3 +375,10 @@ section.wrap-narrow { margin-top: clamp(40px, 5vw, 64px); }
 .hero .eyebrow { color: rgba(255,255,255,.72); }
 .hero .lede { color: rgba(255,255,255,.86); }
 .cta-split .btn { background: #fff; color: var(--ink); }
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.tcard h3 { font-size: 20px; margin-bottom: 4px; }
+.tcard .tags { margin: 8px 0; }
+.cta-split.plain { background: var(--tile); color: var(--ink); }
+.cta-split.plain h2 { color: var(--ink); }
+.cta-split.plain p { color: #4a4f58; }
