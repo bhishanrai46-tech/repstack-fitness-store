@@ -4,6 +4,16 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/go/:slug", "destination": "/api/go?slug=:slug" }
+    {
+      "source": "/go/:slug",
+      "destination": "/api/go?slug=:slug"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/best/:path*",
+      "destination": "/store",
+      "permanent": true
+    }
   ]
 }

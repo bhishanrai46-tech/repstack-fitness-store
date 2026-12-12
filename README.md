@@ -1,4 +1,4 @@
-# RepStack — Fitness Gear Affiliate Store
+# Bodybuilding and Weight Loss Official — Fitness Gear Affiliate Store
 
 A fast, no-build Amazon affiliate storefront for fitness products, deployed on Vercel.
 

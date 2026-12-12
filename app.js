@@ -33,7 +33,7 @@
         active = "all";
         chips.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.id === "all")));
       }
-      if (search.value.length === 1) document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      
       apply();
     });
   }
