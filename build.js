@@ -151,7 +151,7 @@ function home() {
       <div class="hero-cta"><a class="btn btn-light" href="/community">Join the community ${ARROW}</a><a class="btn btn-outline" href="/guides">Start with the guides</a></div>
       <ul class="hero-proof">
         <li><b>700k</b><span>group members</span></li>
-        <li><b>${GUIDES.length}</b><span>beginner guides</span></li>
+        <li><b>${GUIDES.length}</b><span>guides</span></li>
         <li><b>${products.length}</b><span>gear picks</span></li>
         <li><b>18+</b><span>adults only</span></li>
       </ul>
@@ -161,7 +161,7 @@ function home() {
 
 <section class="wrap">
   <div class="section-head"><h2>Start here</h2><p>New to lifting or dieting? These cover the basics.</p></div>
-  <div class="gcards">${GUIDES.map(guideCard).join("")}</div>
+  <div class="gcards">${GUIDES.slice(0, 6).map(guideCard).join("")}</div>
   <p class="more"><a href="/guides">See all guides &rarr;</a></p>
 </section>
 
@@ -228,6 +228,7 @@ function guidePage(g) {
   <h2>${esc(s.h)}</h2>
   ${(s.p || []).map((t) => `<p>${esc(t)}</p>`).join("")}
   ${s.ul ? `<ul class="bullets">${s.ul.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("")}
+  ${g.sources ? `<h2>Sources and further reading</h2><ul class="bullets sources">${g.sources.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a></li>`).join("")}</ul>` : ""}
   <div class="cta-split"><div><h2>Got a question?</h2><p>Ask it in our community and get answers from other members.</p></div><a class="btn" href="/community">Ask the community ${ARROW}</a></div>
 </article>
 <section class="wrap-narrow"><h2 class="h2">More guides</h2><div class="gcards one">${others.map(guideCard).join("")}</div></section>`;
